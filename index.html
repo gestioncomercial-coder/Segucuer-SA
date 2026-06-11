@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segucuer SA × Xperts Consulting SA | Propuesta TOTVS Protheus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ===== PALETA — identidad Segucuer (negro / amarillo) ===== */
+  --amarillo:#FFD200;     /* amarillo Segucuer */
+  --amarillo-osc:#E6BC00; /* hover */
+  --negro:#0B0B0B;        /* negro de marca */
+  --carbon:#161616;       /* paneles sobre negro */
+  --claro:#F6F6F2;        /* fondo claro de secciones */
+  --blanco:#FFFFFF;
+  --tinta:#181818;        /* texto sobre claro */
+  --gris:#5C5C56;
+  --xperts:#2E9BD6;       /* celeste Xperts */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.65;font-size:16px}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+img{max-width:100%}
+a{color:inherit}
+
+/* franja de seguridad — firma visual */
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,var(--amarillo) 0 16px,var(--negro) 16px 32px)}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.97);backdrop-filter:blur(8px);color:var(--blanco);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;border-bottom:2px solid var(--amarillo)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase}
+.brand .x{color:var(--amarillo);margin:0 2px}
+.brand .xp{color:var(--xperts)}
+.logo-mark{width:30px;height:30px;flex:0 0 auto}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;font-size:.85rem;font-weight:600;color:#CFCFCA;transition:color .2s;text-transform:uppercase;letter-spacing:.04em}
+nav ul a:hover,nav ul a:focus-visible{color:var(--amarillo)}
+@media(max-width:840px){nav ul{display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;background:var(--negro);color:var(--blanco);padding:100px 5% 110px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:0;bottom:0;width:42%;background:repeating-linear-gradient(-45deg,rgba(255,210,0,.07) 0 22px,transparent 22px 44px);pointer-events:none}
+.hero-inner{position:relative;max-width:880px;z-index:1}
+.eyebrow{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--negro);background:var(--amarillo);padding:7px 18px;margin-bottom:28px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;margin-bottom:20px}
+.hero h1 span{color:var(--amarillo)}
+.hero p{font-size:1.1rem;color:#C9C9C3;max-width:640px;margin-bottom:36px}
+.cta{display:inline-block;background:var(--amarillo);color:var(--negro);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 36px;transition:transform .15s,background .15s,box-shadow .15s}
+.cta:hover,.cta:focus-visible{background:var(--amarillo-osc);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,210,0,.3)}
+
+/* ===== SECCIONES ===== */
+section{padding:88px 5%}
+.wrap{max-width:1080px;margin:0 auto}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--xperts);margin-bottom:8px}
+.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:16px}
+.lead{color:var(--gris);max-width:740px;margin-bottom:48px}
+
+/* ===== ENTENDEMOS SU NEGOCIO ===== */
+#negocio{background:var(--claro)}
+.circuitos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.circuitos{grid-template-columns:1fr}}
+.circuito{background:var(--blanco);padding:34px 30px;border-top:5px solid var(--amarillo);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.circuito h3{font-size:1.35rem;margin-bottom:12px}
+.circuito p{color:var(--gris);font-size:.95rem}
+.circuito ul{margin-top:14px;list-style:none}
+.circuito li{padding-left:24px;position:relative;margin-bottom:8px;font-size:.93rem}
+.circuito li::before{content:"›";position:absolute;left:6px;color:var(--amarillo-osc);font-weight:800}
+
+/* ===== SOLUCIÓN / MÓDULOS ===== */
+.solucion{background:var(--negro);color:var(--blanco)}
+.solucion .kicker{color:var(--amarillo)}
+.solucion .lead{color:#B9B9B2}
+.modulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.modulo{background:var(--carbon);padding:30px 26px;border:1px solid #262626;border-left:4px solid var(--amarillo);transition:transform .2s,border-color .2s}
+.modulo:hover{transform:translateY(-4px);border-color:var(--amarillo)}
+.modulo h3{font-size:1.2rem;margin-bottom:10px;color:var(--amarillo)}
+.modulo p{font-size:.92rem;color:#C4C4BE}
+
+/* ===== DESTACADOS RELEASE ===== */
+.release{background:var(--blanco)}
+.destacados{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}
+@media(max-width:760px){.destacados{grid-template-columns:1fr}}
+.destacados .item{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.tag{flex:0 0 26px;width:26px;height:26px;background:var(--amarillo);display:flex;align-items:center;justify-content:center;color:var(--negro);font-weight:800;font-size:.85rem;margin-top:2px}
+.destacados h3{font-size:1.15rem;margin-bottom:4px}
+.destacados p{color:var(--gris);font-size:.94rem}
+
+/* ===== METODOLOGÍA ===== */
+.metodo{background:var(--claro)}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:etapa}
+@media(max-width:900px){.etapas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.etapas{grid-template-columns:1fr}}
+.etapa{background:var(--blanco);padding:28px 24px;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.05);border-bottom:4px solid var(--amarillo)}
+.etapa::before{counter-increment:etapa;content:counter(etapa,decimal-leading-zero);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2rem;color:var(--amarillo-osc);display:block;margin-bottom:8px}
+.etapa h3{font-size:1.1rem;margin-bottom:8px}
+.etapa p{font-size:.88rem;color:var(--gris)}
+
+/* ===== MARKETING DIGITAL ===== */
+.marketing{background:var(--blanco)}
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.mkt-grid{grid-template-columns:1fr}}
+.mkt-card{background:var(--claro);padding:34px 30px;border-top:5px solid var(--xperts);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.mkt-card .mkt-ico{width:44px;height:44px;background:var(--negro);color:var(--amarillo);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:16px;letter-spacing:.04em}
+.mkt-card h3{font-size:1.3rem;margin-bottom:12px}
+.mkt-card ul{list-style:none}
+.mkt-card li{padding-left:24px;position:relative;margin-bottom:9px;font-size:.93rem;color:var(--tinta)}
+.mkt-card li::before{content:"›";position:absolute;left:6px;color:var(--xperts);font-weight:800}
+.mkt-integral{margin-top:42px;background:var(--negro);color:var(--blanco);padding:34px 36px;border-left:6px solid var(--amarillo);display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.mkt-integral h3{color:var(--amarillo);font-size:1.35rem;margin-bottom:10px}
+.mkt-integral p{color:#C4C4BE;font-size:.97rem;max-width:840px}
+
+/* ===== XPERTS ===== */
+.xperts-band{background:var(--negro);color:var(--blanco);border-top:2px solid var(--amarillo)}
+.xperts-band .kicker{color:var(--amarillo)}
+.xperts-band p{color:#C4C4BE;max-width:760px}
+.xperts-band .puntos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.xperts-band .punto{border-left:3px solid var(--xperts);padding:4px 0 4px 18px;font-size:.94rem}
+
+/* ===== CIERRE / CONTACTO ===== */
+.cierre{text-align:center;background:var(--blanco)}
+.cierre .cta{margin-top:10px}
+.contacto{margin-top:30px;color:var(--gris);font-size:.95rem}
+.contacto a{color:var(--tinta);text-decoration:none;font-weight:600;border-bottom:2px solid var(--amarillo)}
+
+/* ===== FOOTER / DISCLAIMER ===== */
+footer{background:var(--negro);color:#9C9C96;padding:42px 5%;font-size:.82rem;text-align:center}
+footer .disclaimer{max-width:820px;margin:0 auto 18px;line-height:1.7}
+footer .firma{color:#CFCFCA}
+footer .firma b{color:var(--blanco)}
+:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <!-- Isologo recreado: reemplazar por <img src="logo-segucuer.png" alt="Segucuer" class="logo-mark"> si tenés el archivo original -->
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#FFD200"/>
+      <path d="M20 8a12 12 0 0 1 0 24 12 12 0 0 1-8.4-3.4l4.2-4.2A6 6 0 1 0 20 14z" fill="#0B0B0B"/>
+    </svg>
+    <span>Segucuer SA <span class="x">×</span> <span class="xp">Xperts Consulting SA</span></span>
+  </div>
+  <ul>
+    <li><a href="#negocio">Su negocio</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#release">Innovación</a></li>
+    <li><a href="#metodologia">Metodología</a></li>
+    <li><a href="#marketing">Marketing digital</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Propuesta de solución de gestión</span>
+    <h1>La gestión de su empresa, <span>protegida de punta a punta</span></h1>
+    <p>Una propuesta de Xperts Consulting SA para Segucuer SA: TOTVS Backoffice — Línea Protheus, un ERP integral para gestionar de forma unificada la importación, la producción y la distribución de sus soluciones de protección personal.</p>
+    <a class="cta" href="#solucion">Conocer la propuesta</a>
+  </div>
+</header>
+<div class="hazard" aria-hidden="true"></div>
+
+<section id="negocio">
+  <div class="wrap">
+    <p class="kicker">Entendemos su negocio</p>
+    <h2 class="section-title">Tres circuitos, una sola plataforma</h2>
+    <p class="lead">Con más de 40 años en el rubro de la seguridad industrial, Segucuer combina la fabricación, la importación y la distribución de elementos de protección personal, sumando además su canal de venta online. Cada circuito tiene su propia complejidad, y gestionarlos en sistemas separados multiplica el trabajo y fragmenta la información.</p>
+    <div class="circuitos">
+      <div class="circuito">
+        <h3>Importación y compras</h3>
+        <p>Equipamiento y productos importados que exigen control de costos preciso.</p>
+        <ul>
+          <li>Costeo de importaciones</li>
+          <li>Cotizaciones y comparativas de proveedores</li>
+          <li>Planificación de reposición</li>
+          <li>Pagos y cuenta corriente de proveedores</li>
+        </ul>
+      </div>
+      <div class="circuito">
+        <h3>Manufactura</h3>
+        <p>Producción propia que requiere visibilidad de costos y eficiencia.</p>
+        <ul>
+          <li>Órdenes de producción</li>
+          <li>Estructuras de producto e insumos</li>
+          <li>Costos de producción detallados</li>
+          <li>Control de calidad y trazabilidad</li>
+        </ul>
+      </div>
+      <div class="circuito">
+        <h3>Distribución y ventas</h3>
+        <p>Venta mayorista multicanal, con fuerza de ventas y tienda online.</p>
+        <ul>
+          <li>Stock multi-depósito</li>
+          <li>Listas de precios por canal y cliente</li>
+          <li>Pedidos, facturación y cobranzas</li>
+          <li>Crédito y posición financiera de clientes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="solucion" id="solucion">
+  <div class="wrap">
+    <p class="kicker">Solución propuesta</p>
+    <h2 class="section-title">TOTVS Backoffice — Línea Protheus</h2>
+    <p class="lead">Protheus es el ERP de TOTVS utilizado por alrededor de 12.000 grupos económicos, con localización para 13 países — incluida Argentina. Proponemos una implementación modular sobre los tres circuitos de Segucuer, con el backoffice como columna vertebral.</p>
+    <div class="modulos">
+      <div class="modulo">
+        <h3>Compras e importaciones</h3>
+        <p>Cotizaciones con análisis y cálculo de precios, solicitudes de compra asistidas por inteligencia artificial con notificación de demandas de reposición, y circuito completo de aprobaciones.</p>
+      </div>
+      <div class="modulo">
+        <h3>Stock y costos</h3>
+        <p>Posición de stock por depósito, seguimiento de costos con movimiento detallado y detalle del costo de producción, con columnas configurables y exportación de datos.</p>
+      </div>
+      <div class="modulo">
+        <h3>Manufactura</h3>
+        <p>Gestión de la producción integrada al backoffice: estructuras, órdenes y costos de producción conectados en tiempo real con stock, compras y contabilidad.</p>
+      </div>
+      <div class="modulo">
+        <h3>Facturación y Portal de Ventas</h3>
+        <p>Portal multiplataforma para la fuerza de ventas: catálogo de clientes y prospectos, posición financiera y crédito, presupuestos y pedidos con impuestos simulados, seguimiento de metas y operación offline con sincronización automática.</p>
+      </div>
+      <div class="modulo">
+        <h3>Financiero</h3>
+        <p>Nuevo Gestor Financiero con flujo de caja proyectado con inteligencia artificial, conciliación bancaria automática vía API con bancos integrados, y pantalla unificada de cuentas a pagar y cobrar.</p>
+      </div>
+      <div class="modulo">
+        <h3>Contabilidad y activo fijo</h3>
+        <p>Cierre contable con recomendaciones de IA para una conciliación rápida, monitor de saldos online y agrupador patrimonial para simplificar los movimientos de activo fijo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<section class="release" id="release">
+  <div class="wrap">
+    <p class="kicker">Innovación continua</p>
+    <h2 class="section-title">Lo último de Protheus, aplicado a Segucuer</h2>
+    <p class="lead">El release 12.1.2410 de la Línea Protheus incorpora herramientas que impactan directamente en la operación diaria de una empresa como la suya.</p>
+    <div class="destacados">
+      <div class="item">
+        <div class="tag">IA</div>
+        <div>
+          <h3>Protheus Insights</h3>
+          <p>Inteligencia artificial dentro del ERP: oportunidades de venta según historial y perfil del cliente, demanda de compras, alertas de stock agotado y flujo de caja proyectado.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="tag">SV</div>
+        <div>
+          <h3>Smart View</h3>
+          <p>Nueva forma de extraer información: informes, tablas dinámicas y vistas de datos sobre más de 500 objetos de negocio, accesibles desde el menú del ERP.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="tag">WEB</div>
+        <div>
+          <h3>Cero instalación</h3>
+          <p>SmartClient WebApp: acceso al ERP 100% desde el navegador, optimizado incluso para redes de baja calidad — ideal para operar entre planta, depósito y oficina.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="tag">APP</div>
+        <div>
+          <h3>Movilidad</h3>
+          <p>App Mi Protheus con login biométrico para aprobaciones y consultas desde el celular, y Portal de Ventas responsivo para smartphones y tablets con todas sus funcionalidades.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="tag">PC</div>
+        <div>
+          <h3>Portal del Cliente</h3>
+          <p>Autogestión para sus clientes mayoristas: consulta de títulos abiertos, inclusión y seguimiento de pedidos de venta, informes personalizados y logotipo de la empresa.</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="tag">UX</div>
+        <div>
+          <h3>Usabilidad</h3>
+          <p>Optimizador de pantallas para simplificar las rutinas más usadas, dark mode enfocado en accesibilidad y pantallas más ágiles para el usuario final.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metodo" id="metodologia">
+  <div class="wrap">
+    <p class="kicker">Metodología</p>
+    <h2 class="section-title">Cómo trabajamos</h2>
+    <p class="lead">Una implementación ordenada, por etapas, que minimiza el impacto en la operación diaria.</p>
+    <div class="etapas">
+      <div class="etapa">
+        <h3>Relevamiento</h3>
+        <p>Conocemos en profundidad los procesos, circuitos y necesidades de Segucuer.</p>
+      </div>
+      <div class="etapa">
+        <h3>Diseño y parametrización</h3>
+        <p>Configuramos Protheus a medida de la operación: productos, circuitos, impuestos y reportes.</p>
+      </div>
+      <div class="etapa">
+        <h3>Capacitación y pruebas</h3>
+        <p>Entrenamos a los usuarios y validamos los circuitos con datos reales antes de la salida en vivo.</p>
+      </div>
+      <div class="etapa">
+        <h3>Puesta en marcha y soporte</h3>
+        <p>Acompañamos la salida en producción y brindamos soporte continuo posterior a la implementación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marketing" id="marketing">
+  <div class="wrap">
+    <p class="kicker">Servicio adicional</p>
+    <h2 class="section-title">Acompañamiento comercial y marketing digital</h2>
+    <p class="lead">Además de optimizar la gestión interna mediante TOTVS Protheus, acompañamos a nuestros clientes en la mejora de sus procesos comerciales y el crecimiento de sus canales digitales. Para Segucuer identificamos una oportunidad concreta de fortalecer la comercialización online de sus productos mediante estrategias de publicidad digital orientadas a resultados.</p>
+    <div class="mkt-grid">
+      <div class="mkt-card">
+        <div class="mkt-ico">ADS</div>
+        <h3>Publicidad en Meta Ads</h3>
+        <ul>
+          <li>Campañas de generación de ventas para e-commerce</li>
+          <li>Promoción de líneas específicas de productos</li>
+          <li>Remarketing a visitantes del sitio web</li>
+          <li>Captación de nuevos clientes y distribuidores</li>
+          <li>Optimización continua basada en conversiones</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-ico">CREA</div>
+        <h3>Creatividad y comunicación</h3>
+        <ul>
+          <li>Diseño de piezas gráficas para campañas</li>
+          <li>Adaptación de contenido para redes sociales</li>
+          <li>Creatividades enfocadas en la generación de consultas y ventas</li>
+        </ul>
+      </div>
+      <div class="mkt-card">
+        <div class="mkt-ico">DATA</div>
+        <h3>Analítica y seguimiento</h3>
+        <ul>
+          <li>Configuración y monitoreo de eventos de conversión</li>
+          <li>Medición del rendimiento de campañas</li>
+          <li>Reportes periódicos con recomendaciones de mejora</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mkt-integral">
+      <div>
+        <h3>Un enfoque integral</h3>
+        <p>La combinación de una plataforma de gestión robusta y una estrategia comercial digital permite a Segucuer no solo optimizar sus procesos internos, sino también incrementar la visibilidad de sus productos, generar nuevas oportunidades comerciales y potenciar las ventas online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<section class="xperts-band">
+  <div class="wrap">
+    <p class="kicker">Quiénes somos</p>
+    <h2 class="section-title">Xperts Consulting SA</h2>
+    <p>Somos una consultora especializada en la implementación de soluciones de gestión empresarial para empresas de Argentina y Latinoamérica, con foco en las soluciones TOTVS. Acompañamos a nuestros clientes en todo el ciclo: desde el relevamiento inicial hasta el soporte posterior a la puesta en marcha.</p>
+    <div class="puntos">
+      <div class="punto">Equipo de consultores especializados en TOTVS Protheus</div>
+      <div class="punto">Experiencia en empresas industriales, comerciales y de servicios</div>
+      <div class="punto">Metodología de implementación por etapas</div>
+      <div class="punto">Soporte continuo postimplementación</div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="wrap">
+    <p class="kicker">Próximos pasos</p>
+    <h2 class="section-title">Veamos Protheus en acción</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Los invitamos a coordinar una demo del producto, sin compromiso, para ver cómo Protheus resuelve los circuitos de importación, producción y distribución de Segucuer con casos concretos.</p>
+    <a class="cta" href="mailto:rocio.pardo@xpertsconsulting.com?cc=ana.gaude@xpertsconsulting.com&subject=Demo%20TOTVS%20Protheus%20-%20Segucuer">Coordinar demo</a>
+    <p class="contacto">
+      <b>Ana Rocío Pardo</b> · COO<br>
+      📞 11 3233-5747 &nbsp;·&nbsp; 📧 <a href="mailto:rocio.pardo@xpertsconsulting.com">rocio.pardo@xpertsconsulting.com</a><br><br>
+      <b>Ana Karina Gaude</b> · CEO<br>
+      📞 11 3914-4968 &nbsp;·&nbsp; 📧 <a href="mailto:ana.gaude@xpertsconsulting.com">ana.gaude@xpertsconsulting.com</a>
+    </p>
+  </div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<footer>
+  <p class="disclaimer">El contenido de esta presentación es de carácter orientativo y se basa en información oficial de TOTVS sobre la Línea Protheus. El alcance funcional definitivo, los módulos a implementar y las eventuales integraciones quedan sujetos al relevamiento de procesos y a su posterior validación entre las partes.</p>
+  <p class="firma"><b>Xperts Consulting SA</b> · Soluciones de gestión empresarial · 2026</p>
+</footer>
+
+</body>
+</html>
